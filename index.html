@@ -2,91 +2,114 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="DEBATIX — Les idées s'affrontent.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>DEBATIX — Les idées s'affrontent</title>
+<title>DEBATIX — Débats et communauté</title>
 <style>
-:root{--ink:#111;--muted:#777;--line:#ececec;--soft:#f6f6f6;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--ink:#111;--muted:#707070;--line:#e8e8e8;--soft:#f6f6f6;--white:#fff;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:#f7f7f7;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:92px}
-header{height:72px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:3}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:2px;font-size:19px}
-.brand img{width:36px;height:36px}.avatar{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#f8f8f8;font-weight:750}
-main{padding:24px 20px}.eyebrow{font-size:11px;letter-spacing:2px;color:#777;font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(30px,7vw,46px);line-height:1.03;letter-spacing:-2px;margin:10px 0 10px;font-weight:850}
-.sub{color:#777;line-height:1.5;margin:0 0 24px}
-.primary{background:#111;color:white;border:0;border-radius:13px;padding:14px 18px;font-weight:750}
-.secondary{background:white;color:#111;border:1px solid #ddd;border-radius:12px;padding:12px 15px;font-weight:700}
-.hero{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(145deg,#fff,#f7f7f7);margin-bottom:26px}
-.hero .mark{font-size:12px;font-weight:800;letter-spacing:1.6px}
-.hero h2{font-size:25px;letter-spacing:-1px;margin:12px 0 8px}.hero p{color:#777;margin:0 0 18px;font-size:14px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 13px}
-.section-head h2{font-size:19px;letter-spacing:-.5px;margin:0}.link{background:none;border:0;color:#666;font-size:13px;font-weight:700}
-.card{border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;background:white}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#555;background:#f2f2f2;border-radius:30px;padding:7px 9px;font-weight:800}
-.card h3{font-size:18px;letter-spacing:-.5px;margin:13px 0 7px}.muted{color:#777;font-size:13px}
-.sides{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 12px}
-.side{background:#f5f5f5;border-radius:12px;padding:12px;font-size:13px;font-weight:750}
-.side span{display:block;color:#888;font-size:10px;font-weight:600;margin-top:4px}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:4;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
-.nav{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.nav button{border:0;background:transparent;color:#888;padding:8px 3px;border-radius:12px;font-size:11px;font-weight:700}
-.nav button.active{color:#111;background:#f2f2f2}.nav .ico{font-size:18px;display:block;margin-bottom:4px}
-.page-title{font-size:30px;letter-spacing:-1.3px;margin:4px 0 8px}
-.field{display:block;margin:16px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
-.field input,.field textarea,.field select{width:100%;border:1px solid #ddd;border-radius:12px;padding:13px;background:#fff;outline:none}
-.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#111}
-.empty{text-align:center;padding:35px 15px;border:1px dashed #ddd;border-radius:18px;color:#777}
-.rank{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
-.rank-num{width:34px;height:34px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;font-weight:800}
-.rank-name{font-weight:750;flex:1}.score{font-weight:850}
-.profile-mark{width:74px;height:74px;border:1px solid #ddd;border-radius:22px;display:grid;place-items:center;margin:10px 0 18px}
-.profile-mark img{width:54px}
-.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:12px 16px;border-radius:12px;font-size:13px;display:none;z-index:8;max-width:90%;text-align:center}
-.small-note{font-size:12px;color:#888;line-height:1.5;margin-top:20px}
-@media(min-width:600px){main{padding:32px}.hero{padding:30px}.card{padding:20px}}
+.app{max-width:1240px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;padding:22px}
+.sidebar,.panel,.topbar{background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.sidebar{padding:22px 14px;height:calc(100vh - 44px);position:sticky;top:22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 24px;font-weight:900;letter-spacing:1.5px;font-size:21px}
+.logo{width:34px;height:34px;border:2.5px solid #111;border-radius:10px;display:grid;place-items:center;font-weight:900}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:12px;color:#4d4d4d;display:flex;gap:12px;align-items:center;font-weight:650}
+.nav button:hover,.nav button.active{background:#111;color:white}.nav .ico{width:22px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+main{min-width:0}.topbar{padding:15px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}
+.topbar h1{font-size:20px;margin:0}.top-actions{display:flex;gap:8px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:800}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}.primary{min-width:0}.panel{padding:20px;margin-bottom:16px}.welcome{background:#111;color:#fff;border:0;padding:25px}.welcome p{color:#d2d2d2;margin:6px 0 0}.welcome h2{font-size:27px;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h2,.panel h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.btn{border:1px solid #111;background:#111;color:#fff;padding:10px 15px;border-radius:11px;font-weight:700}.btn.secondary{background:#fff;color:#111;border-color:var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.debate{border:1px solid var(--line);border-radius:15px;padding:16px}.tag{display:inline-block;background:#f0f0f0;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;color:#333}.debate h3{font-size:16px;margin:10px 0 5px}.meta{font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--soft);padding:14px;border-radius:13px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.list{display:grid;gap:10px}.listitem{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.person{width:38px;height:38px;border-radius:50%;background:#ededed;display:grid;place-items:center;font-weight:800;flex:none}.grow{flex:1;min-width:0}.grow b{display:block}.grow small{color:var(--muted)}
+.quick{display:grid;gap:10px}.quick button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
+.view{display:none}.view.active{display:block}.empty{padding:26px;text-align:center;color:var(--muted);background:var(--soft);border-radius:14px}
+.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;margin:6px 0 12px}.field:focus{outline:2px solid #111;outline-offset:1px}label{font-size:13px;font-weight:700}
+.post{border:1px solid var(--line);padding:15px;border-radius:14px;margin:12px 0}.post p{margin:9px 0}.privacy{font-size:11px;color:var(--muted)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}
+.switch{accent-color:#111;width:18px;height:18px}.notice{padding:12px 14px;background:#f4f4f4;border-radius:12px;color:#555;font-size:12px}
+.mobile-nav{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding:12px;gap:12px}.sidebar{display:none}.content{grid-template-columns:1fr}.topbar{margin-bottom:12px}.mobile-nav{display:flex;position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:none;color:#555;font-size:10px;display:grid;gap:2px;justify-items:center}.mobile-nav button.active{color:#000;font-weight:900}.mobile-nav span{font-size:18px}.app{padding-bottom:78px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.panel{padding:16px}.topbar{padding:13px 15px}.welcome h2{font-size:23px}.topbar h1{font-size:18px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><img src="icon.svg" alt="D">DEBATIX</div><button class="avatar" aria-label="Profil" onclick="showPage('profile')">D</button></header>
-<main id="screen"></main>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">D</div> DEBATIX</div>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-view="home"><span class="ico">⌂</span>Accueil</button>
+    <button data-view="debates"><span class="ico">⚔</span>Débats</button>
+    <button data-view="friends"><span class="ico">♧</span>Amis</button>
+    <button data-view="messages"><span class="ico">✉</span>Messages</button>
+    <button data-view="calls"><span class="ico">◉</span>Appels</button>
+    <button data-view="reels"><span class="ico">▷</span>Reels</button>
+    <button data-view="posts"><span class="ico">▤</span>Publications</button>
+    <button data-view="notifications"><span class="ico">♢</span>Notifications</button>
+    <button data-view="profile"><span class="ico">◎</span>Mon profil</button>
+    <button data-view="settings"><span class="ico">⚙</span>Paramètres</button>
+  </nav>
+  <div class="side-bottom">Prototype DEBATIX<br>Version de démonstration</div>
+</aside>
+<main>
+  <header class="topbar"><h1 id="pageTitle">Accueil</h1><div class="top-actions"><button class="btn secondary" onclick="showView('notifications')" aria-label="Notifications">♢</button><div class="avatar" id="topAvatar">D</div></div></header>
+  <div class="content">
+  <div class="primary">
+    <section class="view active" id="view-home">
+      <div class="panel welcome"><h2>Bienvenue sur DEBATIX.</h2><p>Défends tes idées. Écoute les autres. Progresse ensemble.</p></div>
+      <div class="panel"><div class="section-head"><h2>Ton espace</h2><span class="tag">Aperçu</span></div><div class="statrow"><div class="stat"><b>—</b><span>Score Elo</span></div><div class="stat"><b>0</b><span>Débats terminés</span></div></div></div>
+      <div class="panel"><div class="section-head"><h2>Débats à découvrir</h2><button class="btn secondary" onclick="showView('debates')">Voir tout</button></div><div class="cards">
+        <article class="debate"><span class="tag">Technologie</span><h3>L'intelligence artificielle aide-t-elle les élèves ?</h3><div class="meta"><span>Débat ouvert</span><span>2 participants</span></div></article>
+        <article class="debate"><span class="tag">Sport</span><h3>Le sport collectif est-il meilleur pour apprendre à coopérer ?</h3><div class="meta"><span>À découvrir</span><span>2 participants</span></div></article>
+      </div></div>
+    </section>
+    <section class="view" id="view-debates">
+      <div class="panel"><div class="section-head"><h2>Débats</h2><button class="btn" onclick="document.getElementById('newDebate').hidden=false">＋ Créer un débat</button></div>
+        <div id="newDebate" hidden><label for="debateTopic">Sujet du débat</label><input class="field" id="debateTopic" maxlength="120" placeholder="Écris une question claire"><label for="debateSide">Ta position</label><select class="field" id="debateSide"><option>Pour</option><option>Contre</option><option>À déterminer</option></select><button class="btn" onclick="addDebate()">Créer (démo)</button> <button class="btn secondary" onclick="document.getElementById('newDebate').hidden=true">Annuler</button><p class="small muted">Cette création est enregistrée uniquement sur cet appareil dans cette démonstration.</p></div>
+        <div class="cards" id="debateList"><article class="debate"><span class="tag">Technologie</span><h3>L'intelligence artificielle aide-t-elle les élèves ?</h3><div class="meta">5 min par réponse · Alternance</div></article><article class="debate"><span class="tag">Société</span><h3>Faut-il privilégier les livres papier ?</h3><div class="meta">5 min par réponse · Alternance</div></article></div>
+      </div>
+      <div class="notice">Le chronomètre réel, les adversaires en ligne, le juge IA et le classement Elo connecté seront ajoutés lors du développement du serveur.</div>
+    </section>
+    <section class="view" id="view-friends"><div class="panel"><h2>DEBATIX FRIENDS</h2><p class="muted">Trouve des personnes par pseudonyme ou découvre des suggestions.</p><input class="field" id="friendSearch" placeholder="Rechercher un pseudonyme"><div class="list" id="friendList"><div class="listitem"><div class="person">A</div><div class="grow"><b>Alex</b><small>Suggestion</small></div><button class="btn secondary" onclick="demoAction('Demande d’amitié')">Ajouter</button></div><div class="listitem"><div class="person">M</div><div class="grow"><b>Marie</b><small>Suggestion</small></div><button class="btn secondary" onclick="demoAction('Demande d’amitié')">Ajouter</button></div></div><div class="notice">Les profils affichés sont des exemples. Les vraies demandes d’amitié nécessiteront des comptes connectés.</div></div></section>
+    <section class="view" id="view-messages"><div class="panel"><h2>Messages</h2><div class="empty">Ta messagerie apparaîtra ici lorsque les comptes et les conversations seront connectés.</div><p class="small muted">Messages écrits, vocaux et vidéo prévus.</p></div></section>
+    <section class="view" id="view-calls"><div class="panel"><h2>DEBATIX CALLS</h2><p class="muted">Les appels sont prévus uniquement entre amis acceptés et pendant les débats concernés.</p><div class="cards"><div class="debate"><h3>Appel audio</h3><p class="muted small">Appeler un ami depuis une conversation.</p><button class="btn secondary" disabled>Appel bientôt disponible</button></div><div class="debate"><h3>Appel vidéo</h3><p class="muted small">Échanger en vidéo avec un ami.</p><button class="btn secondary" disabled>Appel bientôt disponible</button></div></div><div class="notice" style="margin-top:14px">Les appels ne fonctionnent pas encore dans cette version. Ils nécessiteront WebRTC, un service de signalisation et parfois un relais TURN.</div></div></section>
+    <section class="view" id="view-reels"><div class="panel"><h2>DEBATIX REELS</h2><div class="empty">Les vidéos courtes apparaîtront ici.</div><p class="small muted">Publication, lecture, likes, commentaires et réponses vidéo sont prévus.</p><button class="btn secondary" disabled>Publier une vidéo — bientôt</button></div></section>
+    <section class="view" id="view-posts"><div class="panel"><h2>Publications</h2><label for="postText">Écrire une publication (500 caractères maximum)</label><textarea class="field" id="postText" rows="3" maxlength="500" placeholder="Partage une idée ou une actualité liée aux débats…"></textarea><label for="postPrivacy">Qui peut voir cette publication ?</label><select class="field" id="postPrivacy"><option>Public — tous les utilisateurs</option><option>Amis uniquement</option><option>Privé — moi uniquement</option></select><button class="btn" onclick="addPost()">Publier (démo)</button><div id="postList"><div class="post"><b>Bienvenue sur DEBATIX !</b><p>Un espace pour échanger des idées avec respect.</p><span class="privacy">Exemple · Public</span></div></div><p class="small muted">Les publications de cette démonstration restent sur cet appareil.</p></div></section>
+    <section class="view" id="view-notifications"><div class="panel"><h2>Notifications</h2><div class="notice">Les invitations à un débat et les appels sont obligatoires dans les préférences de DEBATIX. Les autres alertes sont personnalisables.</div>
+      <div class="toggle-row"><div><b>Invitation à un débat</b><div class="small muted">Toujours activée</div></div><input class="switch" type="checkbox" checked disabled></div>
+      <div class="toggle-row"><div><b>Appels audio et vidéo</b><div class="small muted">Toujours activés</div></div><input class="switch" type="checkbox" checked disabled></div>
+      <div class="toggle-row"><b>Demandes d’amitié</b><input class="switch" type="checkbox" checked></div>
+      <div class="toggle-row"><b>Nouveaux messages</b><input class="switch" type="checkbox" checked></div>
+      <div class="toggle-row"><b>Commentaires</b><input class="switch" type="checkbox" checked></div>
+      <div class="toggle-row"><b>Likes</b><input class="switch" type="checkbox"></div>
+    </div></section>
+    <section class="view" id="view-profile"><div class="panel"><div class="section-head"><h2>Mon profil</h2><span class="tag">Démo locale</span></div><div style="display:flex;align-items:center;gap:14px;margin:16px 0"><div class="avatar" style="width:64px;height:64px;font-size:24px" id="profileAvatar">D</div><div><h2 id="profileName">Débatteur</h2><span class="muted small">Membre DEBATIX</span></div></div><label for="nickname">Pseudonyme</label><input class="field" id="nickname" maxlength="24" value="Débatteur"><label for="bio">Biographie</label><textarea class="field" id="bio" maxlength="160" rows="3" placeholder="Présente-toi en quelques mots"></textarea><button class="btn" onclick="saveProfile()">Enregistrer (démo)</button><div class="notice" style="margin-top:14px">Photo de profil, historique et score Elo connecté seront ajoutés avec les comptes réels.</div></div></section>
+    <section class="view" id="view-settings"><div class="panel"><h2>Paramètres et sécurité</h2><div class="toggle-row"><div><b>Profil visible</b><div class="small muted">Contrôle la visibilité du profil</div></div><input class="switch" type="checkbox" checked></div><div class="toggle-row"><div><b>Commentaires autorisés</b><div class="small muted">Tu pourras les limiter aux amis</div></div><input class="switch" type="checkbox" checked></div><div class="toggle-row"><div><b>Demandes d’amitié</b><div class="small muted">Autoriser les demandes</div></div><input class="switch" type="checkbox" checked></div><p class="small muted">DEBATIX SAFE inclura le signalement, le blocage, la modération et les recours.</p></div></section>
+  </div>
+  <aside>
+    <div class="panel"><h2>Raccourcis</h2><div class="quick"><button onclick="showView('debates')">Créer un débat <span>＋</span></button><button onclick="showView('friends')">Trouver des amis <span>→</span></button><button onclick="showView('posts')">Écrire une publication <span>＋</span></button></div></div>
+    <div class="panel"><h2>Règles DEBATIX</h2><p class="small muted">Respecte les autres, protège tes informations personnelles et signale les contenus inappropriés.</p><span class="tag">DEBATIX SAFE</span></div>
+    <div class="panel"><h2>À savoir</h2><p class="small muted">Cette interface est une première version visuelle. Les données sont locales et les services en ligne ne sont pas encore connectés.</p></div>
+  </aside>
+  </div>
+</main>
 </div>
-<nav class="bottom"><div class="nav">
-<button data-page="home" class="active"><span class="ico">⌂</span>Accueil</button>
-<button data-page="debates"><span class="ico">◉</span>Débats</button>
-<button data-page="ranking"><span class="ico">♛</span>Classement</button>
-<button data-page="profile"><span class="ico">○</span>Profil</button>
-</div></nav>
-<div id="toast" class="toast"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-view="home"><span>⌂</span>Accueil</button><button data-view="debates"><span>⚔</span>Débats</button><button data-view="friends"><span>♧</span>Amis</button><button data-view="messages"><span>✉</span>Messages</button><button data-view="profile"><span>◎</span>Profil</button>
+</nav>
 <script>
-const starter = [
- {id:1,title:"Messi ou Ronaldo : qui est le GOAT ?",category:"SPORT",a:"Team Messi",b:"Team Ronaldo",author:"DEBATIX",votes:128},
- {id:2,title:"Les réseaux sociaux rapprochent-ils les gens ?",category:"SOCIÉTÉ",a:"Oui, ils rapprochent",b:"Non, ils isolent",author:"Débat communautaire",votes:86},
- {id:3,title:"L'école devrait-elle commencer plus tard ?",category:"ÉDUCATION",a:"Oui",b:"Non",author:"Débat communautaire",votes:54}
-];
-let debates=JSON.parse(localStorage.getItem("debatix_debates")||"null")||starter;
-let myName=localStorage.getItem("debatix_name")||"Débatteur";
-let current="home";
-function save(){localStorage.setItem("debatix_debates",JSON.stringify(debates))}
-function toast(t){let el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2300)}
-function showPage(p){current=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function debateCard(d){return `<article class="card"><div class="card-top"><span class="tag">${d.category}</span><span class="muted">${d.votes} votes</span></div><h3>${escapeHtml(d.title)}</h3><div class="sides"><div class="side">${escapeHtml(d.a)}<span>POSITION A</span></div><div class="side">${escapeHtml(d.b)}<span>POSITION B</span></div></div><div class="card-foot"><span class="muted">Proposé par ${escapeHtml(d.author)}</span><button class="secondary" onclick="vote(${d.id})">Voter</button></div></article>`}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function vote(id){let d=debates.find(x=>x.id===id);if(d){d.votes++;save();render();toast("Vote de démonstration enregistré sur cet appareil.")}}
-function render(){
- const s=document.getElementById("screen");
- if(current==="home"){s.innerHTML=`<div class="eyebrow">L'ARÈNE DES IDÉES</div><h1>Les idées<br>s'affrontent.</h1><p class="sub">Exprime ton opinion. Défends tes arguments. Fais la différence.</p><section class="hero"><div class="mark">DEBATIX / 001</div><h2>Prêt à défendre tes idées ?</h2><p>Choisis un sujet, prends position et fais entendre ta voix.</p><button class="primary" onclick="showPage('debates')">Explorer les débats&nbsp; →</button></section><div class="section-head"><h2>À la une</h2><button class="link" onclick="showPage('debates')">Tout voir</button></div>${debates.slice(0,2).map(debateCard).join("")}<p class="small-note">DEBATIX est en version de démonstration : les votes et débats sont enregistrés uniquement sur ce téléphone.</p>`}
- if(current==="debates"){s.innerHTML=`<div class="eyebrow">L'ARÈNE</div><h1 class="page-title">Les débats</h1><p class="sub">Découvre les sujets et choisis ton camp.</p><button class="primary" onclick="showPage('create')">＋ Créer un débat</button>${debates.map(debateCard).join("")}`}
- if(current==="create"){s.innerHTML=`<div class="eyebrow">NOUVEAU SUJET</div><h1 class="page-title">Lance le débat.</h1><p class="sub">Propose une question claire avec deux positions.</p><form id="createForm"><div class="field"><label for="title">QUESTION DU DÉBAT</label><input id="title" maxlength="90" required placeholder="Ex. Le sport est-il essentiel à l'école ?"></div><div class="field"><label for="category">CATÉGORIE</label><select id="category"><option>GÉNÉRAL</option><option>SPORT</option><option>SOCIÉTÉ</option><option>ÉDUCATION</option><option>TECHNOLOGIE</option><option>CULTURE</option></select></div><div class="field"><label for="a">POSITION A</label><input id="a" maxlength="45" required placeholder="Je suis pour..."></div><div class="field"><label for="b">POSITION B</label><input id="b" maxlength="45" required placeholder="Je suis contre..."></div><button class="primary" type="submit">Publier le débat</button> <button class="secondary" type="button" onclick="showPage('debates')">Annuler</button></form>`;document.getElementById("createForm").addEventListener("submit",e=>{e.preventDefault();debates.unshift({id:Date.now(),title:document.getElementById("title").value.trim(),category:document.getElementById("category").value,a:document.getElementById("a").value.trim(),b:document.getElementById("b").value.trim(),author:myName,votes:0});save();showPage("debates");toast("Ton débat a été ajouté sur cet appareil.")})}
- if(current==="ranking"){s.innerHTML=`<div class="eyebrow">LES PERFORMANCES</div><h1 class="page-title">Classement</h1><p class="sub">Le classement communautaire arrivera avec les comptes en ligne.</p><div class="card"><div class="rank"><div class="rank-num">1</div><div class="rank-name">Débatteur Alpha</div><div class="score">1200 ELO</div></div><div class="rank"><div class="rank-num">2</div><div class="rank-name">Esprit critique</div><div class="score">1150 ELO</div></div><div class="rank"><div class="rank-num">3</div><div class="rank-name">Orateur X</div><div class="score">1100 ELO</div></div></div><p class="small-note">Ces profils et scores sont fictifs : ils illustrent le futur classement DEBATIX.</p>`}
+const titles={home:"Accueil",debates:"Débats",friends:"Amis",messages:"Messages",calls:"Appels",reels:"DEBATIX REELS",posts:"Publications",notifications:"Notifications",profile:"Mon profil",settings:"Paramètres"};
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-'+name).classList.add('active');document.getElementById('pageTitle').textContent=titles[name];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function demoAction(label){alert(label+' : cette action sera disponible après connexion des comptes.');}
+function addDebate(){const v=document.getElementById('debateTopic').value.trim();if(!v){alert('Ajoute un sujet de débat.');return;}const el=document.createElement('article');el.className='debate';el.innerHTML='<span class="tag">Nouveau · Démo</span><h3></h3><div class="meta">5 min par réponse · Alternance</div>';el.querySelector('h3').textContent=v;document.getElementById('debateList').prepend(el);document.getElementById('debateTopic').value='';document.getElementById('newDebate').hidden=true;}
+function addPost(){const input=document.getElementById('postText'),v=input.value.trim();if(!v){alert('Écris une publication avant de publier.');return;}const p=document.createElement('div');p.className='post';const b=document.createElement('b');b.textContent=document.getElementById('nickname').value||'Débatteur';const t=document.createElement('p');t.textContent=v;const s=document.createElement('span');s.className='privacy';s.textContent='Démo · '+document.getElementById('postPrivacy').selectedOptions[0].textContent;p.append(b,t,s);document.getElementById('postList').prepend(p);input.value='';}
+function saveProfile(){const n=document.getElementById('nickname').value.trim()||'Débatteur';document.getElementById('profileName').textContent=n;document.getElementById('topAvatar').textContent=n[0].toUpperCase();document.getElementById('profileAvatar').textContent=n[0].toUpperCase();alert('Profil mis à jour sur cet appareil (démo).');}
+document.getElementById('friendSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#friendList .listitem').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q)?'flex':'none');});
+</script>
+</body></html>rHTML=`<div class="eyebrow">LES PERFORMANCES</div><h1 class="page-title">Classement</h1><p class="sub">Le classement communautaire arrivera avec les comptes en ligne.</p><div class="card"><div class="rank"><div class="rank-num">1</div><div class="rank-name">Débatteur Alpha</div><div class="score">1200 ELO</div></div><div class="rank"><div class="rank-num">2</div><div class="rank-name">Esprit critique</div><div class="score">1150 ELO</div></div><div class="rank"><div class="rank-num">3</div><div class="rank-name">Orateur X</div><div class="score">1100 ELO</div></div></div><p class="small-note">Ces profils et scores sont fictifs : ils illustrent le futur classement DEBATIX.</p>`}
  if(current==="profile"){s.innerHTML=`<div class="eyebrow">MON ESPACE</div><h1 class="page-title">Profil</h1><div class="profile-mark"><img src="icon.svg" alt="Logo DEBATIX"></div><div class="field"><label for="name">TON PSEUDO</label><input id="name" maxlength="24" value="${escapeHtml(myName)}"></div><button class="primary" onclick="myName=document.getElementById('name').value.trim()||'Débatteur';localStorage.setItem('debatix_name',myName);toast('Pseudo enregistré sur ce téléphone.');render()">Enregistrer</button><p class="small-note">Ton profil est actuellement enregistré uniquement sur cet appareil. La création de comptes et les profils publics seront ajoutés plus tard.</p>`}
 }
 render();
