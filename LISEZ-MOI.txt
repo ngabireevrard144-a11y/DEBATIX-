@@ -1,0 +1,16 @@
+DEBATIX — première version de démonstration
+
+Fichiers :
+- index.html : application
+- manifest.webmanifest : paramètres d'installation mobile
+- icon.svg : icône D noire sur fond blanc
+- sw.js : cache hors ligne de base
+
+Pour tester : ouvrez index.html dans un navigateur (certaines fonctions PWA, notamment l'installation, nécessitent une adresse HTTPS).
+Pour publier gratuitement : créez un dépôt GitHub public, téléversez ces 4 fichiers à la racine, puis activez GitHub Pages dans Settings > Pages > Deploy from a branch > main > /(root).
+
+Limites actuelles :
+- Pas de comptes utilisateurs ni de synchronisation entre téléphones.
+- Les débats créés et votes sont enregistrés localement sur cet appareil.
+- Les données de classement sont fictives.
+- Les échanges en direct et le chronomètre de duel seront développés dans une prochaine version.
